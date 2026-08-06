@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "email": "demo@mail.com",
+    "passwordHash": "$2b$10$CVJSTxpSE7Ck3uAH8Lj5t.tUiTySdadLk82AxeG2d4RSDlXeWnDwS",
+    "role": "user"
+  },
+  {
+    "id": 2,
+    "email": "admin@mail.com",
+    "passwordHash": "$2b$10$ItvwhwMdjN8Rxtner4L3o.Ir7LeA7TGMjc1SDl8w0Oo.w.YoS5xK.",
+    "role": "admin"
+  },
+  {
+    "id": 3,
+    "email": "nuevo@mail.com",
+    "passwordHash": "$2b$10$lZjb6bs7HtaioRKill11Lu5ie7yq8TPOlJDe7.ADVyH6530OhUxTG",
+    "role": "user"
+  }
+]

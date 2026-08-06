@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>Acceso 15 — JWT</title>
+
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+
+  <body>
+    <header class="barra-superior">
+      <a class="marca" href="/">
+        <span class="marca-simbolo">A15</span>
+
+        <span>
+          <strong>Acceso 15</strong>
+          <small>Identidad con JWT</small>
+        </span>
+      </a>
+
+      <div class="estado-api">
+        <span></span>
+        API disponible
+      </div>
+    </header>
+
+    <main class="pagina">
+      <section class="presentacion">
+        <p class="eyebrow">
+          Autenticación · Autorización · Express
+        </p>
+
+        <h1>
+          Tu identidad,
+          <em>firmada.</em>
+        </h1>
+
+        <p class="introduccion">
+          Inicia sesión, recibe un token temporal y úsalo
+          para acceder a recursos protegidos.
+        </p>
+
+        <div class="ficha-jwt">
+          <div>
+            <span>Tipo</span>
+            <strong>Bearer JWT</strong>
+          </div>
+
+          <div>
+            <span>Vigencia</span>
+            <strong>15 minutos</strong>
+          </div>
+
+          <div>
+            <span>Transporte</span>
+            <strong>Authorization</strong>
+          </div>
+        </div>
+
+        <div class="credenciales-demo">
+          <p>Credenciales para probar</p>
+
+          <button
+            type="button"
+            data-email="demo@mail.com"
+            data-password="123456"
+          >
+            <span>Usuario</span>
+            demo@mail.com
+          </button>
+
+          <button
+            type="button"
+            data-email="admin@mail.com"
+            data-password="admin123"
+          >
+            <span>Administrador</span>
+            admin@mail.com
+          </button>
+        </div>
+      </section>
+
+      <section class="espacio-trabajo">
+        <div
+          id="mensaje"
+          class="mensaje oculto"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <section id="panel-auth" class="tarjeta">
+          <div class="pestanas">
+            <button
+              id="tab-login"
+              class="pestana activa"
+              type="button"
+            >
+              Iniciar sesión
+            </button>
+
+            <button
+              id="tab-register"
+              class="pestana"
+              type="button"
+            >
+              Crear cuenta
+            </button>
+          </div>
+
+          <form id="form-login" class="formulario">
+            <div class="cabecera-formulario">
+              <span>01</span>
+
+              <div>
+                <p>POST /auth/login</p>
+                <h2>Ingresar</h2>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="login-email">
+                Correo electrónico
+              </label>
+
+              <input
+                id="login-email"
+                type="email"
+                placeholder="usuario@correo.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="campo">
+              <label for="login-password">
+                Contraseña
+              </label>
+
+              <input
+                id="login-password"
+                type="password"
+                placeholder="Mínimo 6 caracteres"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+
+            <button class="boton principal" type="submit">
+              Emitir token
+            </button>
+          </form>
+
+          <form
+            id="form-register"
+            class="formulario oculto"
+          >
+            <div class="cabecera-formulario">
+              <span>02</span>
+
+              <div>
+                <p>POST /auth/register</p>
+                <h2>Crear cuenta</h2>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="register-email">
+                Correo electrónico
+              </label>
+
+              <input
+                id="register-email"
+                type="email"
+                placeholder="nuevo@correo.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="campo">
+              <label for="register-password">
+                Contraseña
+              </label>
+
+              <input
+                id="register-password"
+                type="password"
+                placeholder="Mínimo 6 caracteres"
+                autocomplete="new-password"
+                minlength="6"
+                required
+              />
+            </div>
+
+            <button class="boton principal" type="submit">
+              Registrar usuario
+            </button>
+          </form>
+        </section>
+
+        <section id="panel-perfil" class="tarjeta oculto">
+          <div class="cabecera-perfil">
+            <div class="avatar">
+              <span id="avatar-texto">U</span>
+            </div>
+
+            <div>
+              <p class="estado-valido">
+                Token verificado
+              </p>
+
+              <h2>Perfil protegido</h2>
+            </div>
+          </div>
+
+          <div class="datos-perfil">
+            <article>
+              <span>Email</span>
+              <strong id="perfil-email">—</strong>
+            </article>
+
+            <article>
+              <span>Rol</span>
+              <strong id="perfil-role">—</strong>
+            </article>
+
+            <article>
+              <span>ID</span>
+              <strong id="perfil-id">—</strong>
+            </article>
+
+            <article>
+              <span>Expiración</span>
+              <strong id="perfil-expiracion">—</strong>
+            </article>
+          </div>
+
+          <div class="token-box">
+            <span>Authorization: Bearer</span>
+            <code id="token-vista">—</code>
+          </div>
+
+          <div class="acciones">
+            <button
+              id="btn-recargar-perfil"
+              class="boton principal"
+              type="button"
+            >
+              Consultar perfil
+            </button>
+
+            <button
+              id="btn-admin"
+              class="boton secundario"
+              type="button"
+            >
+              Probar ruta admin
+            </button>
+
+            <button
+              id="btn-logout"
+              class="boton texto"
+              type="button"
+            >
+              Cerrar sesión
+            </button>
+          </div>
+        </section>
+
+        <section id="panel-denegado" class="tarjeta oculto">
+          <div class="denegado-icono">401</div>
+
+          <p class="estado-error">Acceso denegado</p>
+
+          <h2>No fue posible validar la sesión</h2>
+
+          <p id="denegado-mensaje">
+            Falta el token o ya no es válido.
+          </p>
+
+          <div class="header-requerido">
+            <span>Cabecera requerida</span>
+            <code>
+              Authorization: Bearer &lt;token&gt;
+            </code>
+          </div>
+
+          <button
+            id="btn-volver-login"
+            class="boton principal"
+            type="button"
+          >
+            Volver al login
+          </button>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Actividad JWT · Node.js · Express · bcryptjs
+      </p>
+    </footer>
+
+    <script src="/js/app.js"></script>
+  </body>
+</html>
